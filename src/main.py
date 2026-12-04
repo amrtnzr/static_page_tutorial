@@ -7,9 +7,9 @@ def main():
     text_node3 = TextNode("Goodbye, World!", "farewell")
 
     # Print the TextNode instances
-    print(f"TextNode({text_node1.value:text}, {text_node1.value:text_type}, {text_node1.value:url})")
-    print(f"TextNode({text_node2.value:text}, {text_node2.value:text_type}, {text_node2.value:url})")
-    print(f"TextNode({text_node3.value:text}, {text_node3.value:text_type}, {text_node3.value:url})")
+    print(f"TextNode(1): {text_node1.text}, {text_node1.text_type}, {text_node1.url}")
+    print(f"TextNode(2): {text_node2.text}, {text_node2.text_type}, {text_node2.url}")
+    print(f"TextNode(3): {text_node3.text}, {text_node3.text_type}, {text_node3.url}")
 
 
 if __name__ == "__main__":
