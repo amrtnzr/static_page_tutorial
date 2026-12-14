@@ -17,7 +17,7 @@ class TextNode():
     def __eq__(self, other):
         if isinstance(self, TextNode):
             return (self.text == other.text and self.text_type == other.text_type and self.url == other.url)
-        else:
+        else:   
             return False
 
     def __repr__(self):
