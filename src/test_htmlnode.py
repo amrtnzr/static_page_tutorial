@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import HTMLNode
+from htmlnode import HTMLNode, LeafNode
 
 
 class TestHTMLNode(unittest.TestCase):
@@ -9,6 +9,14 @@ class TestHTMLNode(unittest.TestCase):
         self.assertEqual(html_node.__repr__(), "HTMLNode(tag=div, value=Hello, children=[], props={'class': 'my-class'})")
         html_node2 = HTMLNode(tag="div", value="Hello", children=[], props={"class": "not-my-class"})
         self.assertNotEqual(html_node.__repr__(), html_node2.__repr__())
+
+    def test_leaf_to_html_p(self):
+        node = LeafNode(tag="p", value="Hello world")
+        self.assertEqual(node.to_html(), "<p>Hello world</p>")
+        node2 = LeafNode(tag="h2", value="Header", props={"class": "my-class"})
+        self.assertEqual(node2.to_html(), "<h2 class=\"my-class\">Header</h2>")
+        node3 = LeafNode(tag="span", value="Inline text", props={"style": "color: red;", "id": "my-span", "data-custom": "custom-value"})
+        self.assertEqual(node3.to_html(), "<span style=\"color: red;\" id=\"my-span\" data-custom=\"custom-value\">Inline text</span>")
 
 
 if __name__ == "__main__":
