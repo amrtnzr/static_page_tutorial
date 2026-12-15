@@ -22,7 +22,7 @@ class TextNode():
             return False
 
     def __repr__(self):
-        return f"TextNode(TEXT, TEXTYPE, URL)"
+        return f"TextNode({self.text}, {self.text_type}, {self.url})"
 
 
 # Funciones puras
@@ -41,8 +41,3 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
         return LeafNode(tag="img", props={"src": text_node.url, "alt": text_node.text})
     else:
         raise Exception(f"Unsupported text type: {text_node.text_type}")
-    
-    
-    
-
-
