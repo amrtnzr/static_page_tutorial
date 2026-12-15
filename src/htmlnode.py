@@ -27,6 +27,7 @@ class LeafNode(HTMLNode):
             raise ValueError("LeafNode must have a value to render as HTML.")
         if self.tag is None:
             return str(self.value)
+        #si tiene propiedades hay que dejar el espacio entre el tag y las propiedades, si no tiene propiedades no hay que dejar espacio
         props_str = self.props_to_html()
         if props_str:
             return f"<{self.tag} {props_str}>{self.value}</{self.tag}>"
@@ -35,4 +36,20 @@ class LeafNode(HTMLNode):
 
     def __repr__(self):
         return f"LeafNode(tag={self.tag}, value={self.value}, props={self.props})"
+
+class ParentNode(HTMLNode):
+    def __init__(self, tag, children, props=None):
+        super().__init__(tag=tag, children=children, props=props)
+
+    def to_html(self):
+        if self.tag is None:
+            raise ValueError("There is no tag specified for this ParentNode")
+        if self.children is None:
+            raise ValueError("ParentNode must have children to render as HTML.")
+        #si tiene propiedades hay que dejar el espacio entre el tag y las propiedades, si no tiene propiedades no hay que dejar espacio (de nuevo)
+        if self.props:
+            return f"<{self.tag} {self.props_to_html()}>{''.join(child.to_html() for child in self.children)}</{self.tag}>"
+        else:
+            return f"<{self.tag}>{''.join(child.to_html() for child in self.children)}</{self.tag}>"
+
     
